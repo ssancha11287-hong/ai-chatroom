@@ -5,64 +5,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 채팅방</title>
 <style>
-:root{--bg:#e9efe9;--panel:#fbfcfa;--ink:#1f2622;--sub:#66706a;--line:#d3dcd5;--accent:#2f5d50;--accent-ink:#fff;--bubble:#fff;--warn:#9a5b13;--err:#a13a2a}
-@media (prefers-color-scheme:dark){:root{--bg:#171b19;--panel:#202522;--ink:#e9ece9;--sub:#9aa39d;--line:#343b37;--accent:#79bda6;--accent-ink:#0f1f1a;--bubble:#2a302c;--warn:#e0a45a;--err:#ef8f7e}}
+:root{
+  --kakao-bg:#B2C7D9;
+  --kakao-yellow:#FEE500;
+  --kakao-yellow-deep:#E5CF00;
+  --kakao-ink:#191919;
+  --panel:#ffffff;
+  --sub:#4d6273;
+  --line:#d7e2ea;
+  --warn:#8a5a00;
+  --err:#b3261e;
+  --pickle:#10B981;
+  --claude:#D97757;
+  --chatgpt:#10A37F;
+  --gemini:#4285F4;
+  --grok:#111111;
+}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+body{margin:0;background:#9db3c6;color:var(--kakao-ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button,select,textarea,input{font:inherit;color:inherit}
-a{color:var(--accent)}
-.app{height:100vh;height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column}
-.top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 14px 10px}
-.top-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.top h1{margin:0;font-size:18px}
-.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.ghost{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:13px;text-decoration:none;color:var(--ink)}
-.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
-.tab{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px;white-space:nowrap}
-.tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.badge{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:999px;background:#c7452f;color:#fff;font-size:11px;line-height:18px;text-align:center}
-.status{margin:8px 0 0;font-size:13px;color:var(--sub);min-height:1.3em}
+a{color:#1f5fbf}
+.app{height:100vh;height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column;background:var(--kakao-bg);box-shadow:0 0 28px rgba(0,0,0,.18)}
+.top{background:var(--kakao-bg);border-bottom:1px solid rgba(0,0,0,.08);padding:10px 12px 8px;flex:0 0 auto}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.room-head{min-width:0;flex:1 1 auto}
+.top h1{margin:0;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room-meta{margin:1px 0 0;font-size:12px;color:#2c4357;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center;max-width:64%}
+.ghost{padding:5px 9px;border:1px solid rgba(25,25,25,.18);border-radius:9px;background:rgba(255,255,255,.72);cursor:pointer;font-size:12.5px;text-decoration:none;color:var(--kakao-ink);line-height:1.35;white-space:nowrap}
+.ghost:hover{background:#fff}
+.ghost:active{background:#e9eef2}
+.kakao-btn{padding:5px 10px;border:1px solid var(--kakao-yellow-deep);border-radius:9px;background:var(--kakao-yellow);color:var(--kakao-ink);font-weight:700;cursor:pointer;font-size:12.5px;line-height:1.35;white-space:nowrap}
+.kakao-btn:hover{filter:brightness(.98)}
+.icon-btn{width:30px;padding-left:0;padding-right:0;text-align:center;font-size:15px;line-height:1.2}
+.tabs{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding:2px 1px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tab{flex:0 0 auto;min-width:148px;max-width:230px;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:14px;border:1px solid rgba(25,25,25,.10);background:rgba(255,255,255,.88);cursor:pointer;text-align:left;scroll-snap-align:start}
+.tab.on{background:#FFFBE0;border-color:var(--kakao-yellow-deep);box-shadow:0 0 0 1.5px var(--kakao-yellow) inset}
+.tab-ico{flex:0 0 30px;height:30px;border-radius:50%;background:var(--kakao-yellow);color:var(--kakao-ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.tab-main{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.3}
+.tab-top{display:flex;align-items:center;gap:5px;min-width:0}
+.tab-title{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.tab-preview{font-size:11px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.badge{display:inline-block;flex:0 0 auto;min-width:18px;padding:0 5px;border-radius:999px;background:#FF4B4B;color:#fff;font-size:10.5px;font-weight:700;line-height:17px;text-align:center}
+.status{margin:6px 1px 0;font-size:12px;color:#2c4357;min-height:1.3em}
 .status.warn{color:var(--warn)}
 .status.err{color:var(--err)}
-.panel{display:none;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px}
+.panel{display:none;margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13.5px;color:var(--kakao-ink);box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .panel.open{display:block}
 .panel p{margin:0 0 8px}
-.panel input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:8px}
+.panel input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#f7f9fb;margin-bottom:8px}
 .panel .rowbtn{display:flex;gap:6px;flex-wrap:wrap}
-.solid{padding:7px 12px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
-.list{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:8px;align-items:flex-end}
+.solid{padding:6px 11px;border-radius:8px;border:1px solid var(--kakao-yellow-deep);background:var(--kakao-yellow);color:var(--kakao-ink);font-weight:700;cursor:pointer;font-size:13px}
+.list{flex:1;overflow-y:auto;padding:12px 12px 16px;display:flex;flex-direction:column;gap:9px;background:var(--kakao-bg);-webkit-overflow-scrolling:touch}
+.day{align-self:center;margin:2px 0;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.42);color:#2c4357;font-size:11.5px}
+.row{display:flex;gap:6px;align-items:flex-end}
 .row.me{flex-direction:row-reverse}
-.ava{flex:0 0 34px;height:34px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--accent);align-self:flex-start}
+.ava{flex:0 0 34px;height:34px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#3a4a57;align-self:flex-start;letter-spacing:-.02em}
+.ava.ai-pickle{background:var(--pickle);color:#fff;border-color:transparent}
+.ava.ai-claude{background:var(--claude);color:#fff;border-color:transparent}
+.ava.ai-chatgpt{background:var(--chatgpt);color:#fff;border-color:transparent}
+.ava.ai-gemini{background:var(--gemini);color:#fff;border-color:transparent}
+.ava.ai-grok{background:var(--grok);color:#fff;border-color:transparent}
 .row.me .ava,.row.me .name{display:none}
 .body{min-width:0;max-width:78%}
-.name{font-size:12px;color:var(--sub);margin:0 0 2px 2px}
-.bubble{background:var(--bubble);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.row.me .bubble{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);border-radius:16px 4px 16px 16px}
-.row.me .bubble a{color:var(--accent-ink)}
-.time{font-size:11px;color:var(--sub);white-space:nowrap;padding-bottom:2px}
-.note{align-self:center;max-width:90%;font-size:13px;color:var(--sub);text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
-.composer{background:var(--panel);border-top:1px solid var(--line);padding:10px 12px}
-.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--sub);margin-bottom:8px}
-.opts select{padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.line{display:flex;gap:8px;align-items:flex-end}
-#draft{flex:1;min-height:44px;max-height:160px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);line-height:1.5}
-.send{flex:0 0 auto;padding:10px 16px;border-radius:14px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
-.send:disabled,#draft:disabled{opacity:.5;cursor:default}
-.hint{margin:6px 2px 0;font-size:12px;color:var(--sub)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.tag{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)}
-.tag:active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.name{font-size:12px;color:#22384a;margin:0 0 2px 2px;font-weight:700}
+.name.who-pickle{color:#0b7a55}
+.name.who-claude{color:#a8451c}
+.name.who-chatgpt{color:#0b7a5f}
+.name.who-gemini{color:#1d57b8}
+.name.who-grok{color:#111}
+.bubble{background:#FFFFFF;border:1px solid rgba(0,0,0,.07);border-radius:3px 14px 14px 14px;padding:7px 11px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.52;box-shadow:0 1px 1px rgba(0,0,0,.05);color:#191919}
+.bubble a{color:#1f5fbf;word-break:break-all}
+.row.me .bubble{background:var(--kakao-yellow);border-color:#EAD500;color:#191919;border-radius:14px 3px 14px 14px}
+.row.me .bubble a{color:#1a3d7a}
+.time{font-size:10.5px;color:#3b5062;white-space:nowrap;padding-bottom:2px}
+.note{align-self:center;max-width:92%;font-size:12.5px;color:#2c4357;text-align:center;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);border-radius:999px;padding:4px 14px}
+.composer{background:#FFFFFF;border-top:1px solid #dbe3e9;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));flex:0 0 auto}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--sub);margin-bottom:6px}
+.opts select{padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:#f7f9fb;color:#191919}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 7px}
+.tag{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#f4f7f9;cursor:pointer;font-size:12.5px;font-weight:700;color:#2b3d4d;line-height:1.45}
+.tag:active{background:#e7eef3}
 .tag:disabled{opacity:.5;cursor:default}
+.line{display:flex;gap:7px;align-items:flex-end}
+#draft{flex:1;min-height:44px;max-height:150px;resize:vertical;padding:10px 12px;border:1px solid #d5dee6;border-radius:16px;background:#f5f6f8;line-height:1.5;color:#191919}
+#draft:focus{outline:none;border-color:#c9b400;background:#fffbe0}
+.send{flex:0 0 auto;min-width:62px;padding:10px 13px;border-radius:14px;border:1px solid var(--kakao-yellow-deep);background:var(--kakao-yellow);color:var(--kakao-ink);font-weight:800;cursor:pointer;line-height:1.2}
+.send:active{filter:brightness(.95)}
+.send:disabled{opacity:.5;cursor:default}
+.hint{margin:6px 2px 0;font-size:11.5px;color:var(--sub);line-height:1.45}
+
+/* 채팅방 전체 현황 팝업(모달) */
+.modal-back{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(10,25,38,.5)}
+.modal-back.open{display:flex}
+.modal{width:100%;max-width:700px;max-height:88vh;max-height:88dvh;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.modal-head{background:var(--kakao-bg);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;border-bottom:1px solid rgba(0,0,0,.08)}
+.modal-head h2{margin:0;font-size:17px;line-height:1.3}
+.modal-sub{margin:1px 0 0;font-size:11.5px;color:#2c4357}
+.modal-body{flex:1 1 auto;overflow-y:auto;background:#eaf1f6;padding:11px;-webkit-overflow-scrolling:touch}
+.sec-title{margin:0 0 7px;font-size:13px;font-weight:800;color:#22384a}
+.ai-board{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:10px}
+.ai-grid{display:grid;grid-template-columns:1fr;gap:6px}
+.ai-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;row-gap:4px}
+.ai-row .ava{flex:0 0 24px;height:24px;font-size:9.5px;align-self:center}
+.ai-name{font-size:12.5px;font-weight:700;min-width:96px}
+.ai-rooms{display:flex;gap:4px;flex-wrap:wrap}
+.ai-chip{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.ai-chip.in{background:#E8F7EF;border-color:#9ad9bb;color:#0b6b4a}
+.ai-chip.out{background:#f4f6f8;color:#8a99a6;font-weight:500}
+.room-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:10px}
+.room-card.cur{border-color:var(--kakao-yellow-deep);box-shadow:0 0 0 1.5px var(--kakao-yellow) inset}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.card-title-wrap{min-width:0;flex:1 1 150px}
+.card-title{margin:0;font-size:14.5px;line-height:1.35}
+.card-sub{margin:2px 0 0;font-size:11.5px;color:var(--sub)}
+.card-acts{display:flex;gap:5px;flex-wrap:wrap}
+.card-btn{font-size:12px;padding:5px 9px}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 7px}
+.pill{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:#7c8b98;background:#f4f6f8}
+.pill.in.pickle{background:#e3f7ef;border-color:#8fd7b8;color:#0b6b4a}
+.pill.in.claude{background:#fbece5;border-color:#e8b7a3;color:#9a3f18}
+.pill.in.chatgpt{background:#e2f5ef;border-color:#8fd4c2;color:#0a6f57}
+.pill.in.gemini{background:#e5eefc;border-color:#a7c4f5;color:#1d57b8}
+.pill.in.grok{background:#e9eaec;border-color:#b9bec4;color:#111}
+.mini-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.mini-msg{display:flex;gap:6px;align-items:baseline;font-size:12px;line-height:1.45;padding:4px 7px;background:#f6f9fb;border-radius:8px}
+.mini-who{flex:0 0 auto;font-weight:800;color:#22384a}
+.mini-who.who-pickle{color:#0b7a55}
+.mini-who.who-claude{color:#a8451c}
+.mini-who.who-chatgpt{color:#0b7a5f}
+.mini-who.who-gemini{color:#1d57b8}
+.mini-who.who-grok{color:#111}
+.mini-text{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;color:#263440}
+.mini-time{flex:0 0 auto;font-size:10.5px;color:#7a8c9b}
+.card-empty,.modal-empty{margin:4px 0 0;font-size:12px;color:var(--sub)}
+
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);z-index:90;max-width:min(88vw,520px);padding:10px 16px;border-radius:14px;background:rgba(25,25,25,.9);color:#fff;font-size:13px;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:rgba(150,30,24,.94)}
+
+@media (min-width:760px){
+  .ai-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:430px){
+  .top{padding:9px 9px 7px}
+  .top h1{font-size:16.5px}
+  .tools{max-width:62%;gap:4px}
+  .ghost,.kakao-btn{padding:4px 7px;font-size:12px}
+  .list{padding:10px 9px 14px}
+  .body{max-width:82%}
+  .bubble{font-size:15px}
+  .tab{min-width:138px}
+  .modal-back{padding:0}
+  .modal{max-height:100dvh;height:100dvh;border-radius:0;max-width:100%}
+  .card-title{font-size:14px}
+  .mini-msg{font-size:11.5px}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
 <div class="top-row">
+<div class="room-head">
 <h1 id="title">AI 채팅방</h1>
+<p class="room-meta" id="roomMeta">참여자 확인 중…</p>
+</div>
 <div class="tools">
+<button class="ghost icon-btn" id="refreshBtn" type="button" title="새로고침" aria-label="새로고침">↻</button>
+<button class="kakao-btn" id="overviewBtn" type="button">채팅방 확인</button>
 <button class="ghost" id="copyAll" type="button">대화 복사</button>
 <button class="ghost" id="newRoomBtn" type="button">새 방</button>
 <button class="ghost" id="setBtn" type="button">설정</button>
@@ -73,7 +185,7 @@ a{color:var(--accent)}
 <p class="status" id="status">방 목록을 불러오는 중입니다.</p>
 <div class="panel" id="setPanel">
 <p><b>글쓰기 열쇠(토큰) 등록</b></p>
-<p>이 화면에서 글을 쓰려면 깃허브에서 발급한 열쇠가 필요합니다. 열쇠는 이 기기의 브라우저에만 저장되고 깃허브(api.github.com)로만 전송됩니다. 다른 사람과 같이 쓰는 기기에서는 등록하지 마세요.</p>
+<p>이 화면에서 글을 바로 올리려면 깃허브에서 발급한 열쇠가 필요합니다. 열쇠는 이 기기의 브라우저에만 저장되고 깃허브(api.github.com)로만 전송됩니다. 다른 사람과 같이 쓰는 기기에서는 등록하지 마세요. 열쇠가 없어도 입력창에 글을 쓰고 전송 버튼을 누르면 복사 후 깃허브 댓글창이 열립니다.</p>
 <input id="tokenInput" type="password" autocomplete="off" placeholder="github_pat_ 로 시작하는 열쇠 붙여넣기" aria-label="깃허브 열쇠">
 <div class="rowbtn">
 <button class="solid" id="tokenSave" type="button">저장</button>
@@ -117,6 +229,23 @@ a{color:var(--accent)}
 <p class="hint" id="hint"></p>
 </form>
 </div>
+
+<!-- 채팅방 전체 현황 팝업 -->
+<div class="modal-back" id="modalBack" aria-hidden="true">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-head">
+<div>
+<h2 id="modalTitle">채팅방 전체 현황</h2>
+<p class="modal-sub" id="modalSub">1·2·3번 방 최신 대화와 AI별 입장 현황</p>
+</div>
+<button class="ghost" id="modalClose" type="button">닫기 ✕</button>
+</div>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 var OWNER = "ssancha11287-hong";
 var REPO = "ai-chatroom";
@@ -133,6 +262,18 @@ var sig = "";
 var timer = null;
 var busy = false;
 var seen = {};
+var cacheSnapshot = null;
+var apiOverview = null;
+var overviewBusy = false;
+var toastTimer = null;
+
+var AIS = [
+  { key: "pickle", label: "피클(김비서)", short: "피", re: /피클|김비서/ },
+  { key: "claude", label: "Claude", short: "Cl", re: /claude/i },
+  { key: "chatgpt", label: "ChatGPT", short: "GPT", re: /chatgpt|gpt/i },
+  { key: "gemini", label: "Gemini", short: "Ge", re: /gemini/i },
+  { key: "grok", label: "Grok", short: "Gk", re: /grok/i }
+];
 
 function store(k, v) { try { if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, v); } } catch (e) {} }
 function load(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
@@ -140,11 +281,63 @@ function setStatus(text, kind) { $("status").textContent = text; $("status").cla
 function kst(iso, withDate) {
   var d = new Date(iso);
   if (isNaN(d)) { return ""; }
-  var o = { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" };
+  var o = { timeZone: "Asia/Seoul", hour: "numeric", minute: "2-digit" };
   if (withDate) { o.month = "numeric"; o.day = "numeric"; }
   return d.toLocaleString("ko-KR", o);
 }
+function kstTime(iso) { return kst(iso, false); }
+function kstDay(iso) {
+  var d = new Date(iso);
+  if (isNaN(d)) { return ""; }
+  return d.toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric", weekday: "long" });
+}
 function nowText() { return new Date().toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul" }); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) { e.className = cls; }
+  if (typeof text === "string" && text.length) { e.textContent = text; }
+  return e;
+}
+function snippet(text, n) {
+  var t = String(text || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  return t.length > n ? t.slice(0, n - 1) + "…" : t;
+}
+function aiDef(key) { for (var i = 0; i < AIS.length; i++) { if (AIS[i].key === key) { return AIS[i]; } } return null; }
+function aiKeyOf(who) {
+  var w = String(who || "");
+  for (var i = 0; i < AIS.length; i++) { if (AIS[i].re.test(w)) { return AIS[i].key; } }
+  return "";
+}
+function avatarEl(who, key, mini) {
+  var d = el("div", "ava" + (key ? " ai-" + key : "") + (mini ? " mini" : ""));
+  var def = aiDef(key);
+  d.textContent = def ? def.short : String(who || "?").slice(0, 2);
+  return d;
+}
+
+function toast(msg, isErr) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (isErr ? " err" : "");
+  if (toastTimer) { clearTimeout(toastTimer); }
+  toastTimer = setTimeout(function () { t.className = "toast"; }, 4600);
+}
+function legacyCopy(text) {
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
 
 function api(path, method, body) {
   var h = { "Accept": "application/vnd.github+json" };
@@ -183,6 +376,10 @@ function parse(text, login) {
   if (!who) { who = login === OWNER ? "홍교수" : (login || "?"); }
   return { who: who, body: body, me: who.indexOf("홍교수") !== -1 };
 }
+function parsedComment(c) {
+  var p = parse(c.body, c.user && c.user.login);
+  return { who: p.who, body: p.body, me: p.me, at: c.created_at };
+}
 
 function fillText(el, text) {
   var parts = text.split(/(\s+)/);
@@ -199,16 +396,37 @@ function fillText(el, text) {
   if (buf) { el.appendChild(document.createTextNode(buf)); }
 }
 function bubble(m) {
+  var key = aiKeyOf(m.who);
   var row = document.createElement("div");
-  row.className = "row" + (m.me ? " me" : "");
-  var ava = document.createElement("div"); ava.className = "ava"; ava.textContent = m.who.slice(0, 2);
+  row.className = "row" + (m.me ? " me" : " ai");
+  var ava = avatarEl(m.who, key, false);
   var body = document.createElement("div"); body.className = "body";
-  var name = document.createElement("p"); name.className = "name"; name.textContent = m.who;
+  var name = document.createElement("p");
+  name.className = "name" + (key ? " who-" + key : "");
+  name.textContent = m.who;
   var b = document.createElement("div"); b.className = "bubble"; fillText(b, m.body);
   body.appendChild(name); body.appendChild(b);
-  var t = document.createElement("span"); t.className = "time"; t.textContent = kst(m.at, true);
-  row.appendChild(ava); row.appendChild(body); row.appendChild(t);
+  var t = document.createElement("span");
+  t.className = "time"; t.textContent = kstTime(m.at);
+  t.title = kst(m.at, true);
+  if (m.me) { row.appendChild(ava); row.appendChild(body); row.appendChild(t); }
+  else { row.appendChild(ava); row.appendChild(body); row.appendChild(t); }
   return row;
+}
+function updateRoomMeta() {
+  var room = roomOf(current);
+  var meta = $("roomMeta");
+  if (!room) { meta.textContent = "방 목록을 불러오는 중…"; return; }
+  var present = {};
+  var people = {};
+  for (var i = 0; i < msgs.length; i++) {
+    people[msgs[i].who] = 1;
+    var k = aiKeyOf(msgs[i].who);
+    if (k) { present[k] = 1; }
+  }
+  var aiN = Object.keys(present).length;
+  var pplN = Object.keys(people).length;
+  meta.textContent = "참여자 " + pplN + "명 · AI 입장 " + aiN + "/5 · 댓글 " + msgs.length + "개";
 }
 function renderList(force) {
   var list = $("list");
@@ -223,7 +441,16 @@ function renderList(force) {
     var e = document.createElement("div"); e.className = "note"; e.textContent = "아직 올라온 글이 없습니다.";
     list.appendChild(e);
   }
-  for (var i = 0; i < msgs.length; i++) { list.appendChild(bubble(msgs[i])); }
+  var lastDay = "";
+  for (var i = 0; i < msgs.length; i++) {
+    var day = kstDay(msgs[i].at);
+    if (day && day !== lastDay) {
+      var d = document.createElement("div"); d.className = "day"; d.textContent = day;
+      list.appendChild(d); lastDay = day;
+    }
+    list.appendChild(bubble(msgs[i]));
+  }
+  updateRoomMeta();
   if (stick) { list.scrollTop = list.scrollHeight; }
 }
 function roomOf(n) { for (var i = 0; i < rooms.length; i++) { if (rooms[i].number === n) { return rooms[i]; } } return null; }
@@ -233,25 +460,36 @@ function renderTabs() {
   rooms.forEach(function (r) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "tab" + (r.number === current ? " on" : "");
-    b.textContent = r.title;
+    var ico = el("span", "tab-ico", String(r.number));
+    var main = el("span", "tab-main");
+    var top = el("span", "tab-top");
+    top.appendChild(el("span", "tab-title", r.title));
     var unread = r.comments - (seen[r.number] || 0);
     if (r.number !== current && unread > 0) {
-      var s = document.createElement("span"); s.className = "badge"; s.textContent = unread > 99 ? "99+" : String(unread);
-      b.appendChild(s);
+      top.appendChild(el("span", "badge", unread > 99 ? "99+" : String(unread)));
     }
+    main.appendChild(top);
+    var preview = r.last ? (r.last.who + ": " + snippet(r.last.body, 42)) : ("댓글 " + r.comments + "개");
+    main.appendChild(el("span", "tab-preview", preview));
+    b.appendChild(ico); b.appendChild(main);
     b.addEventListener("click", function () { openRoom(r.number); });
     tabs.appendChild(b);
   });
   var room = roomOf(current);
-  $("title").textContent = room ? room.title : "AI 채팅방";
+  $("title").textContent = room ? (room.number + "번 방 · " + room.title) : "AI 채팅방";
   $("ghLink").href = room ? WEB + "/" + room.number : WEB;
+  updateRoomMeta();
 }
 
 function loadRooms() {
   return api("/issues?state=open&per_page=50&sort=created&direction=asc").then(function (data) {
+    var prev = {};
+    rooms.forEach(function (r) { prev[r.number] = r; });
     rooms = data.filter(function (x) { return !x.pull_request; }).map(function (x) {
-      return { number: x.number, title: x.title, body: (x.body || "").split(NL)[0], comments: x.comments };
+      var old = prev[x.number] || {};
+      return { number: x.number, title: x.title, body: (x.body || "").split(NL)[0], comments: x.comments, last: old.last || null };
     });
+    apiOverview = null;
     if (!roomOf(current) && rooms.length) { current = rooms[0].number; }
     renderTabs();
   });
@@ -274,6 +512,16 @@ function applyMessages(n, data, force) {
   msgs = next;
   seen[n] = data.length;
   store("seen", JSON.stringify(seen));
+  var rm = roomOf(n);
+  if (rm && next.length) {
+    var lm = next[next.length - 1];
+    var ls = lm.who + ":" + lm.body;
+    if (rm.lastSig !== ls) {
+      rm.lastSig = ls;
+      rm.last = { who: lm.who, body: lm.body };
+      renderTabs();
+    }
+  }
   if (s !== sig || force) { sig = s; renderList(force); }
 }
 function loadMsgs(force) {
@@ -284,15 +532,22 @@ function loadMsgs(force) {
   });
 }
 function applyCache(data, force) {
+  cacheSnapshot = data;
   var byIssue = data.comments_by_issue || {};
   rooms = (data.issues || []).filter(function (x) { return x.state !== "closed"; }).map(function (x) {
     var cs = byIssue[String(x.number)] || [];
-    return { number: x.number, title: x.title, body: (x.body || "").split(NL)[0], comments: cs.length };
+    var last = cs.length ? parsedComment(cs[cs.length - 1]) : null;
+    return {
+      number: x.number, title: x.title, body: (x.body || "").split(NL)[0], comments: cs.length,
+      last: last ? { who: last.who, body: last.body } : null,
+      lastSig: last ? (last.who + ":" + last.body) : ""
+    };
   });
   if (!roomOf(current) && rooms.length) { current = rooms[0].number; }
   renderTabs();
-  if (!current) { msgs = []; sig = ""; renderList(force); return; }
+  if (!current) { msgs = []; sig = ""; renderList(force); if (modalOpen()) { renderModal(); } return; }
   applyMessages(current, byIssue[String(current)] || [], force);
+  if (modalOpen()) { renderModal(); }
 }
 function loadCache(force) {
   return fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
@@ -313,7 +568,7 @@ function refresh(force) {
     });
   } else {
     p = loadCache(force).then(function () {
-      setStatus("조회 한도 없이 15초마다 자동 확인 중 · 마지막 확인 " + nowText() + " · 읽기 전용");
+      setStatus("조회 한도 없이 15초마다 자동 확인 중 · 마지막 확인 " + nowText() + " · 읽기 전용(글쓰면 복사 후 깃허브 댓글창 열림)");
     }).catch(function () {
       return loadRooms().then(function () { return loadMsgs(force); }).then(function () {
         setStatus("15초마다 직접 조회 중 · 마지막 확인 " + nowText() + " · 읽기 전용");
@@ -336,21 +591,198 @@ function schedule() {
 }
 function applyToken() {
   var on = !!token;
-  $("draft").disabled = !on;
-  $("sendBtn").disabled = !on;
   $("newRoomBtn").style.display = on ? "" : "none";
+  $("draft").disabled = false;
+  $("sendBtn").disabled = false;
   var tagBtns = document.querySelectorAll(".tag");
-  for (var i = 0; i < tagBtns.length; i++) { tagBtns[i].disabled = !on; }
+  for (var i = 0; i < tagBtns.length; i++) { tagBtns[i].disabled = false; }
+  $("draft").placeholder = on
+    ? "메시지를 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)"
+    : "메시지를 입력하세요 (전송을 누르면 [홍교수] 이름으로 복사되고 깃허브 댓글창이 열립니다)";
   $("hint").textContent = on
     ? "이 화면에 쓴 글은 깃허브 방에 그대로 올라갑니다. 공개 저장소이므로 비밀번호나 개인정보는 쓰지 마세요."
-    : "지금은 읽기 전용입니다. 글을 쓰려면 위의 설정에서 열쇠를 등록하거나, 깃허브 버튼으로 방을 열어 댓글을 다세요.";
+    : "열쇠 없이도 글을 쓸 수 있습니다. 전송을 누르면 [홍교수] 이름이 붙어 클립보드에 복사되고, 열린 깃허브 댓글창에 붙여넣은 뒤 Comment를 눌러 주세요. 바로 올리려면 위의 설정에서 열쇠를 등록하세요.";
   schedule();
+}
+
+/* ---------- 채팅방 전체 현황 팝업 ---------- */
+function modalOpen() { return $("modalBack").className.indexOf("open") !== -1; }
+function buildFromSnapshot(data) {
+  var byIssue = data.comments_by_issue || {};
+  var out = [];
+  (data.issues || []).forEach(function (x) {
+    if (x.state === "closed") { return; }
+    var cs = byIssue[String(x.number)] || [];
+    out.push({ number: x.number, title: x.title, body: (x.body || "").split(NL)[0], msgs: cs.map(parsedComment) });
+  });
+  out.sort(function (a, b) { return a.number - b.number; });
+  return out;
+}
+function overviewList() {
+  if (token) {
+    if (apiOverview) { return apiOverview; }
+    return rooms.map(function (r) {
+      return { number: r.number, title: r.title, body: r.body, msgs: (r.number === current) ? msgs : [] };
+    }).sort(function (a, b) { return a.number - b.number; });
+  }
+  if (cacheSnapshot) { return buildFromSnapshot(cacheSnapshot); }
+  if (apiOverview) { return apiOverview; }
+  return rooms.map(function (r) {
+    return { number: r.number, title: r.title, body: r.body, msgs: (r.number === current) ? msgs : [] };
+  }).sort(function (a, b) { return a.number - b.number; });
+}
+function refreshOverviewFromApi() {
+  if (overviewBusy) { return; }
+  overviewBusy = true;
+  var list = rooms.slice();
+  Promise.all(list.map(function (r) {
+    return loadComments(r.number, 1, []).then(function (cs) {
+      return { r: r, cs: cs.map(parsedComment) };
+    }, function () { return { r: r, cs: null }; });
+  })).then(function (res) {
+    var okAny = false;
+    var arr = [];
+    res.forEach(function (x) {
+      if (x.cs) { okAny = true; }
+      var ms = x.cs || ((x.r.number === current) ? msgs : []);
+      arr.push({ number: x.r.number, title: x.r.title, body: x.r.body, msgs: ms });
+    });
+    arr.sort(function (a, b) { return a.number - b.number; });
+    if (okAny) { apiOverview = arr; }
+    if (modalOpen()) { renderModal(); }
+  }).then(function () { overviewBusy = false; }, function () { overviewBusy = false; });
+}
+function renderModal() {
+  var box = $("modalBody");
+  box.textContent = "";
+  var list = overviewList();
+
+  var board = el("section", "ai-board");
+  board.appendChild(el("h3", "sec-title", "AI별 입장 현황 (방별 댓글 작성 기준)"));
+  var grid = el("div", "ai-grid");
+  AIS.forEach(function (ai) {
+    var row = el("div", "ai-row");
+    row.appendChild(avatarEl(ai.label, ai.key, true));
+    row.appendChild(el("span", "ai-name", ai.label));
+    var wrap = el("span", "ai-rooms");
+    list.forEach(function (r) {
+      var inRoom = r.msgs.some(function (m) { return aiKeyOf(m.who) === ai.key; });
+      wrap.appendChild(el("span", "ai-chip " + ai.key + (inRoom ? " in" : " out"), r.number + "번 " + (inRoom ? "✓" : "–")));
+    });
+    row.appendChild(wrap);
+    grid.appendChild(row);
+  });
+  board.appendChild(grid);
+  box.appendChild(board);
+
+  if (!list.length) {
+    box.appendChild(el("p", "modal-empty", "방 정보를 아직 불러오지 못했습니다."));
+    return;
+  }
+
+  list.forEach(function (r) {
+    var card = el("section", "room-card" + (r.number === current ? " cur" : ""));
+    var head = el("div", "card-head");
+    var wrap = el("div", "card-title-wrap");
+    wrap.appendChild(el("h3", "card-title", r.number + "번 방 · " + r.title));
+    wrap.appendChild(el("p", "card-sub", "댓글 " + r.msgs.length + "개" + (r.number === current ? " · 지금 보고 있는 방" : "")));
+    head.appendChild(wrap);
+
+    var acts = el("div", "card-acts");
+    var go = el("button", "solid card-btn", "이 방 보기");
+    go.type = "button";
+    go.addEventListener("click", function () { openRoom(r.number); closeModal(); });
+    var cp = el("button", "ghost card-btn", "대화 복사");
+    cp.type = "button";
+    cp.addEventListener("click", function () {
+      var text = roomCopyText(r);
+      copyText(text).then(function (ok) {
+        if (ok) { toast(r.number + "번 방 대화를 복사했습니다."); }
+        else { toast("복사하지 못했습니다.", true); }
+      });
+    });
+    acts.appendChild(go); acts.appendChild(cp);
+    head.appendChild(acts);
+    card.appendChild(head);
+
+    var present = {};
+    r.msgs.forEach(function (m) { var k = aiKeyOf(m.who); if (k) { present[k] = 1; } });
+    var pills = el("div", "pills");
+    AIS.forEach(function (ai) {
+      pills.appendChild(el("span", "pill " + ai.key + (present[ai.key] ? " in" : " out"), ai.label + (present[ai.key] ? " 입장" : " 없음")));
+    });
+    card.appendChild(pills);
+
+    var recent = r.msgs.slice(-3);
+    if (!recent.length) {
+      card.appendChild(el("p", "card-empty", "아직 올라온 글이 없습니다."));
+    } else {
+      var ul = el("ul", "mini-list");
+      recent.forEach(function (m) {
+        var li = el("li", "mini-msg");
+        var k = aiKeyOf(m.who);
+        li.appendChild(el("span", "mini-who" + (k ? " who-" + k : ""), m.who));
+        li.appendChild(el("span", "mini-text", snippet(m.body, 90)));
+        var tm = el("span", "mini-time", kstTime(m.at));
+        tm.title = kst(m.at, true);
+        li.appendChild(tm);
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    box.appendChild(card);
+  });
+}
+function openModal() {
+  var m = $("modalBack");
+  m.className = "modal-back open";
+  m.setAttribute("aria-hidden", "false");
+  renderModal();
+  if (token || !cacheSnapshot) { refreshOverviewFromApi(); }
+}
+function closeModal() {
+  var m = $("modalBack");
+  m.className = "modal-back";
+  m.setAttribute("aria-hidden", "true");
+}
+function roomCopyText(r) {
+  var lines = (r.msgs || []).map(function (m) { return "[" + m.who + "] " + m.body; });
+  return "[대화방: " + r.title + "]" + NL + lines.join(NL + NL) + NL + NL + "위 대화를 읽고, 이어서 네 의견을 한국어로 결론부터 답해 줘.";
+}
+
+/* ---------- 입력/전송 ---------- */
+function sendWithoutToken() {
+  var draft = $("draft");
+  var text = draft.value.replace(/^\s+|\s+$/g, "");
+  if (!text || !current) { return; }
+  var out = text;
+  if (out.indexOf("[홍교수]") !== 0) { out = "[홍교수]" + NL + NL + out; }
+  var url = WEB + "/" + current + "#new_comment_field";
+  copyText(out).then(function (ok) {
+    if (ok) {
+      draft.value = "";
+      store("draft", null);
+      toast("글이 복사되었습니다! 열리는 GitHub 방 맨 아래 댓글창에 붙여넣기 후 Comment를 눌러 주세요.");
+      setStatus("글이 클립보드에 복사되었습니다. 열린 깃허브 댓글창에 붙여넣고 Comment를 눌러 주세요.", "");
+    } else {
+      toast("글이 복사되지 않았습니다. 입력창의 글을 직접 복사해 주세요.", true);
+      setStatus("클립보드를 사용할 수 없습니다. 입력한 글은 그대로 두었습니다.", "err");
+    }
+    try {
+      var a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    } catch (e1) {
+      try { window.open(url, "_blank"); } catch (e2) {}
+    }
+  });
 }
 
 $("form").addEventListener("submit", function (e) {
   e.preventDefault();
+  if (!token) { sendWithoutToken(); return; }
   var text = $("draft").value.replace(/^\s+|\s+$/g, "");
-  if (!text || !token || !current) { return; }
+  if (!text || !current) { return; }
   $("sendBtn").disabled = true;
   api("/issues/" + current + "/comments", "POST", { body: "[" + $("sender").value + "]" + NL + NL + text }).then(function () {
     $("draft").value = "";
@@ -365,7 +797,6 @@ $("draft").addEventListener("keydown", function (e) {
 });
 function insertTag(name) {
   var ta = $("draft");
-  if (ta.disabled) { return; }
   var v = ta.value;
   var s = ta.selectionStart, e = ta.selectionEnd;
   if (typeof s !== "number" || typeof e !== "number") { s = v.length; e = v.length; }
@@ -400,7 +831,7 @@ $("tokenClear").addEventListener("click", function () {
   $("tokenInput").value = "";
   applyToken();
   refresh(true);
-  setStatus("열쇠를 지웠습니다. 지금은 읽기 전용입니다.", "warn");
+  setStatus("열쇠를 지웠습니다. 지금은 읽기 전용입니다. 글을 쓰면 복사 후 깃허브 댓글창이 열립니다.", "warn");
 });
 $("newRoomBtn").addEventListener("click", function () { $("setPanel").className = "panel"; $("roomPanel").className = "panel open"; $("roomName").focus(); });
 $("roomClose").addEventListener("click", function () { $("roomPanel").className = "panel"; });
@@ -415,14 +846,20 @@ $("roomCreate").addEventListener("click", function () {
 });
 $("copyAll").addEventListener("click", function () {
   var room = roomOf(current);
-  var lines = msgs.map(function (m) { return "[" + m.who + "] " + m.body; });
-  var text = "[대화방: " + (room ? room.title : "") + "]" + NL + lines.join(NL + NL) + NL + NL + "위 대화를 읽고, 이어서 네 의견을 한국어로 결론부터 답해 줘.";
+  if (!room) { return; }
+  var text = roomCopyText({ title: room.title, msgs: msgs });
   var btn = $("copyAll");
   var done = function (label) { btn.textContent = label; setTimeout(function () { btn.textContent = "대화 복사"; }, 2000); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function () { done("복사됨"); }, function () { done("복사 실패"); });
-  } else { done("복사 실패"); }
+  copyText(text).then(function (ok) {
+    if (ok) { done("복사됨"); toast("현재 방 대화를 복사했습니다."); }
+    else { done("복사 실패"); }
+  });
 });
+$("refreshBtn").addEventListener("click", function () { refresh(true); });
+$("overviewBtn").addEventListener("click", openModal);
+$("modalClose").addEventListener("click", closeModal);
+$("modalBack").addEventListener("click", function (e) { if (e.target === $("modalBack")) { closeModal(); } });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modalOpen()) { closeModal(); } });
 document.addEventListener("visibilitychange", function () { if (!document.hidden) { refresh(false); } });
 
 token = load("token");
