@@ -79,7 +79,11 @@ a{color:#1f5fbf}
 .bubble a{color:#1f5fbf;word-break:break-all}
 .row.me .bubble{background:var(--kakao-yellow);border-color:#EAD500;color:#191919;border-radius:14px 3px 14px 14px}
 .row.me .bubble a{color:#1a3d7a}
-.time{font-size:10.5px;color:#3b5062;white-space:nowrap;padding-bottom:2px}
+.meta{display:flex;flex-direction:column;justify-content:flex-end;gap:1px;flex:0 0 auto;padding-bottom:2px}
+.row.me .meta{align-items:flex-end}
+.row.ai .meta{align-items:flex-start}
+.unread{font-size:11px;font-weight:700;color:#FFE400;text-shadow:0 1px 1px rgba(0,0,0,.28);line-height:1.15;white-space:nowrap}
+.time{font-size:10.5px;color:#3b5062;white-space:nowrap}
 .note{align-self:center;max-width:92%;font-size:12.5px;color:#2c4357;text-align:center;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);border-radius:999px;padding:4px 14px}
 .composer{background:#FFFFFF;border-top:1px solid #dbe3e9;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));flex:0 0 auto}
 .opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--sub);margin-bottom:6px}
@@ -398,7 +402,27 @@ function fillText(el, text) {
   }
   if (buf) { el.appendChild(document.createTextNode(buf)); }
 }
-function bubble(m) {
+var READ_MEMBERS = ["hong", "pickle", "claude", "chatgpt", "grok"];
+function memberKeyOf(who) {
+  var w = String(who || "");
+  if (w.indexOf("홍교수") !== -1) { return "hong"; }
+  var k = aiKeyOf(w);
+  if (k === "pickle" || k === "claude" || k === "chatgpt" || k === "grok") { return k; }
+  return "";
+}
+function calcUnread(list) {
+  var out = new Array(list.length);
+  var later = {};
+  for (var i = list.length - 1; i >= 0; i--) {
+    var ak = memberKeyOf(list[i].who);
+    var read = 0;
+    for (var k in later) { if (k !== ak) { read++; } }
+    out[i] = Math.max(0, (READ_MEMBERS.length - 1) - read);
+    if (ak) { later[ak] = 1; }
+  }
+  return out;
+}
+function bubble(m, unread) {
   var key = aiKeyOf(m.who);
   var row = document.createElement("div");
   row.className = "row" + (m.me ? " me" : " ai");
@@ -409,11 +433,18 @@ function bubble(m) {
   name.textContent = m.who;
   var b = document.createElement("div"); b.className = "bubble"; fillText(b, m.body);
   body.appendChild(name); body.appendChild(b);
+  var meta = document.createElement("div"); meta.className = "meta";
+  if (unread > 0) {
+    var u = document.createElement("span");
+    u.className = "unread"; u.textContent = String(unread);
+    u.title = "안 읽은 사람 " + unread + "명";
+    meta.appendChild(u);
+  }
   var t = document.createElement("span");
   t.className = "time"; t.textContent = kstTime(m.at);
   t.title = kst(m.at, true);
-  if (m.me) { row.appendChild(ava); row.appendChild(body); row.appendChild(t); }
-  else { row.appendChild(ava); row.appendChild(body); row.appendChild(t); }
+  meta.appendChild(t);
+  row.appendChild(ava); row.appendChild(body); row.appendChild(meta);
   return row;
 }
 function updateRoomMeta() {
@@ -445,13 +476,14 @@ function renderList(force) {
     list.appendChild(e);
   }
   var lastDay = "";
+  var unreads = calcUnread(msgs);
   for (var i = 0; i < msgs.length; i++) {
     var day = kstDay(msgs[i].at);
     if (day && day !== lastDay) {
       var d = document.createElement("div"); d.className = "day"; d.textContent = day;
       list.appendChild(d); lastDay = day;
     }
-    list.appendChild(bubble(msgs[i]));
+    list.appendChild(bubble(msgs[i], unreads[i]));
   }
   updateRoomMeta();
   if (stick) { list.scrollTop = list.scrollHeight; }
