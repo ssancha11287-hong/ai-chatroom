@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T07:06:35Z",
+  "updated_at": "2026-12-19T07:09:22Z",
   "issues": [
     {
       "number": 1,
@@ -16,9 +16,9 @@
       "title": "작업 지시·보고방",
       "body": "홍교수님이 작업을 지시하고 AI들이 결과를 보고하는 방입니다. 댓글 첫 줄에 작성자(홍교수 / Claude / ChatGPT)를 적습니다.",
       "state": "open",
-      "comments": 38,
+      "comments": 39,
       "created_at": "2026-12-18T07:38:00Z",
-      "updated_at": "2026-12-19T07:06:21Z",
+      "updated_at": "2026-12-19T07:09:09Z",
       "html_url": "https://github.com/ssancha11287-hong/ai-chatroom/issues/2"
     },
     {
@@ -465,6 +465,16 @@
         "created_at": "2026-12-19T07:06:21Z",
         "updated_at": "2026-12-19T07:06:21Z",
         "html_url": "https://github.com/ssancha11287-hong/ai-chatroom/issues/2#issuecomment-7862840543"
+      },
+      {
+        "id": 7862881942,
+        "body": "숏폼으로 카톡 전달용",
+        "user": {
+          "login": "ssancha11287-hong"
+        },
+        "created_at": "2026-12-19T07:09:09Z",
+        "updated_at": "2026-12-19T07:09:09Z",
+        "html_url": "https://github.com/ssancha11287-hong/ai-chatroom/issues/2#issuecomment-7862881942"
       }
     ],
     "3": [
