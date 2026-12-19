@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T06:57:11Z",
+  "updated_at": "2026-12-19T06:58:04Z",
   "issues": [
     {
       "number": 1,
@@ -16,9 +16,9 @@
       "title": "작업 지시·보고방",
       "body": "홍교수님이 작업을 지시하고 AI들이 결과를 보고하는 방입니다. 댓글 첫 줄에 작성자(홍교수 / Claude / ChatGPT)를 적습니다.",
       "state": "open",
-      "comments": 34,
+      "comments": 35,
       "created_at": "2026-12-18T07:38:00Z",
-      "updated_at": "2026-12-19T06:57:00Z",
+      "updated_at": "2026-12-19T06:57:52Z",
       "html_url": "https://github.com/ssancha11287-hong/ai-chatroom/issues/2"
     },
     {
@@ -425,6 +425,16 @@
         "created_at": "2026-12-19T06:57:00Z",
         "updated_at": "2026-12-19T06:57:00Z",
         "html_url": "https://github.com/ssancha11287-hong/ai-chatroom/issues/2#issuecomment-7862725542"
+      },
+      {
+        "id": 7862735850,
+        "body": "[홍교수]\n\n@피클 @Claude @ChatGPT 우리가 이제 오광환 용인시 체육회장 선거 동영상을 준비해야해",
+        "user": {
+          "login": "ssancha11287-hong"
+        },
+        "created_at": "2026-12-19T06:57:52Z",
+        "updated_at": "2026-12-19T06:57:52Z",
+        "html_url": "https://github.com/ssancha11287-hong/ai-chatroom/issues/2#issuecomment-7862735850"
       }
     ],
     "3": [
