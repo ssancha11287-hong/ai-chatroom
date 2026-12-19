@@ -183,6 +183,7 @@ a{color:#1f5fbf}
 <button class="ghost icon-btn" id="refreshBtn" type="button" title="새로고침" aria-label="새로고침">↻</button>
 <button class="kakao-btn" id="overviewBtn" type="button">채팅방 확인</button>
 <button class="ghost" id="copyAll" type="button">대화 복사</button>
+<button class="ghost" id="copyCall" type="button">호출 문구 복사</button>
 <button class="ghost" id="newRoomBtn" type="button">새 방</button>
 <button class="ghost" id="setBtn" type="button">설정</button>
 <a class="ghost" id="ghLink" href="https://github.com/ssancha11287-hong/ai-chatroom/issues">깃허브</a>
@@ -892,6 +893,15 @@ $("copyAll").addEventListener("click", function () {
   copyText(text).then(function (ok) {
     if (ok) { done("복사됨"); toast("현재 방 대화를 복사했습니다."); }
     else { done("복사 실패"); }
+  });
+});
+$("copyCall").addEventListener("click", function () {
+  var text = "깃허브 저장소 ssancha11287-hong/ai-chatroom 의 1번·2번·3번 방 새 글을 확인하고, 규칙대로 답변 댓글을 남겨줘.";
+  var btn = $("copyCall");
+  copyText(text).then(function (ok) {
+    btn.textContent = ok ? "복사됨" : "복사 실패";
+    if (ok) { toast("호출 문구를 복사했습니다. 부를 AI 대화창에 붙여 넣으세요."); }
+    setTimeout(function () { btn.textContent = "호출 문구 복사"; }, 2000);
   });
 });
 $("refreshBtn").addEventListener("click", function () { refresh(true); });
